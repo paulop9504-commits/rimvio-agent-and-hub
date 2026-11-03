@@ -104,6 +104,12 @@ function summarizeAction(action: BrowserAutomationAction): string {
   switch (action.type) {
     case "navigate":
       return `이동 · ${action.url}`;
+    case "back":
+      return "뒤로";
+    case "forward":
+      return "앞으로";
+    case "reload":
+      return "새로고침";
     case "click":
       return `클릭 · (${Math.round(action.x * 100)}%, ${Math.round(action.y * 100)}%)`;
     case "type":
@@ -121,6 +127,15 @@ async function applyAction(page: Page, action: BrowserAutomationAction, viewport
   switch (action.type) {
     case "navigate":
       await page.goto(normalizeUrl(action.url), { waitUntil: "domcontentloaded", timeout: 45_000 });
+      break;
+    case "back":
+      await page.goBack({ waitUntil: "domcontentloaded", timeout: 30_000 }).catch(() => undefined);
+      break;
+    case "forward":
+      await page.goForward({ waitUntil: "domcontentloaded", timeout: 30_000 }).catch(() => undefined);
+      break;
+    case "reload":
+      await page.reload({ waitUntil: "domcontentloaded", timeout: 45_000 });
       break;
     case "click": {
       const x = action.x * viewport.width;

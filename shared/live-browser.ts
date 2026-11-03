@@ -54,6 +54,9 @@ export type LiveBrowserSession = {
 
 export type BrowserAutomationAction =
   | { type: "navigate"; url: string }
+  | { type: "back" }
+  | { type: "forward" }
+  | { type: "reload" }
   | { type: "click"; x: number; y: number; elementId?: string }
   | { type: "type"; text: string; elementId?: string; submit?: boolean }
   | { type: "scroll"; deltaY: number }
