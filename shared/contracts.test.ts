@@ -4,6 +4,7 @@ import { isCapabilityReady } from "./capability.js";
 import { isTerminalExecutionStatus } from "./execution.js";
 import { canProceed, requiresHuman } from "./verification.js";
 import { nextStageAfterExecute } from "./agent.js";
+import { canPublishInstruction, isInstructionPublished } from "./instruction.js";
 
 describe("shared contracts", () => {
   it("capability ready gate", () => {
@@ -24,6 +25,12 @@ describe("shared contracts", () => {
   it("execution terminal statuses", () => {
     assert.equal(isTerminalExecutionStatus("completed"), true);
     assert.equal(isTerminalExecutionStatus("running"), false);
+  });
+
+  it("instruction publish gates", () => {
+    assert.equal(isInstructionPublished("published"), true);
+    assert.equal(canPublishInstruction("validated"), true);
+    assert.equal(canPublishInstruction("draft"), false);
   });
 
   it("verification gates", () => {

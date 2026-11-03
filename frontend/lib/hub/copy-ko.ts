@@ -1,0 +1,63 @@
+/** Hub L1 copy — Rimvio Creator / Hub product strings */
+
+export const hubCopy = {
+  productName: "Rimvio Hub",
+  tagline: "검증된 Action·Capability를 Agent가 찾아 실행합니다.",
+  home: {
+    title: "Rimvio Hub",
+    lead: "AI가 바로 사용할 수 있는 검증된 업무 지식을 만나보세요.",
+    sub: "Action · Instruction · Capability를 검색하고, Agent가 쓸 수 있는지 확인하세요.",
+    registerItem: "새로운 아이템 등록",
+    searchPlaceholder: "Hub에서 검색…",
+    searchShortcut: "⌘K",
+    sortNewest: "최신순",
+    tabAll: "전체",
+    tabInstruction: "Instruction",
+    tabCapability: "Capability",
+    tabDomain: "Domain",
+    tabRuntime: "Runtime",
+    statTotal: "Total Items",
+    statInstruction: "Instruction",
+    statCapability: "Capability",
+    statDomain: "Domain",
+    published: "Published",
+    draft: "Draft",
+    uses: "사용",
+    demoBadge: "Preview",
+    noSearchResults: "검색 결과가 없습니다.",
+  },
+  sidebar: {
+    upgradeTitle: "Upgrade to Pro",
+    upgradeBody: "팀 공유 Registry와 고급 Evidence는 Pro에서 제공됩니다.",
+    upgradeCta: "준비 중",
+  },
+  nav: {
+    home: "Home",
+    hub: "Hub",
+    capabilities: "Capability",
+    actions: "Action",
+    runs: "실행 기록",
+    instructions: "Instruction",
+    domainKnowledge: "도메인 지식",
+    creator: "Creator",
+    settings: "Settings",
+  },
+  status: {
+    supabaseOk: "연결됨",
+    supabaseMissing: "Supabase 키 필요",
+    loginRequired: "로그인이 필요합니다",
+    comingSoon: "준비 중",
+  },
+  empty: {
+    capabilities: "등록된 Capability가 없습니다. Action을 묶어 Capability를 만들어 보세요.",
+    actions: "등록된 Action이 없습니다. Creator에서 설명서를 게시하면 Hub에 올라옵니다.",
+    runs: "아직 실행 기록이 없습니다.",
+    instructions:
+      "게시된 Instruction이 없습니다. Creator에서 검증 후 Hub에 게시할 수 있습니다.",
+  },
+  action: {
+    create: "Action 만들기",
+    edit: "수정",
+    save: "저장",
+  },
+} as const;
