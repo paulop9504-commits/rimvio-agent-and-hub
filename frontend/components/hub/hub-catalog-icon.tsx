@@ -3,7 +3,7 @@ import type { HubCatalogIconKey } from "@/lib/hub/catalog";
 const stroke = "currentColor";
 
 export function HubCatalogIcon({ icon }: { icon: HubCatalogIconKey }) {
-  const className = "h-[18px] w-[18px] text-zinc-400";
+  const className = "h-[18px] w-[18px] text-violet-200/90";
 
   switch (icon) {
     case "search":

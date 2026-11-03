@@ -20,8 +20,8 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "@rimvio/shared": ["../shared/index.ts"],
-      "@rimvio/shared/*": ["../shared/*"]
+      "@rimvio/shared": ["../shared/dist/index.d.ts"],
+      "@rimvio/shared/*": ["../shared/dist/*"]
     }
   },
   "include": [

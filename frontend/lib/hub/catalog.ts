@@ -2,7 +2,16 @@ import type { ActionWithCapability } from "@/lib/server/actions";
 import type { Capability } from "@/lib/types/domain";
 import { hubSeedCatalogItems } from "@/lib/hub/hub-seed-catalog";
 
-export type HubCatalogKind = "instruction" | "capability" | "action" | "domain" | "runtime";
+export type HubCatalogKind =
+  | "instruction"
+  | "capability"
+  | "action"
+  | "tool"
+  | "domain"
+  | "runtime"
+  | "harness";
+
+export type HubAssetBadge = "verified" | "popular" | "trending" | null;
 
 export type HubCatalogIconKey =
   | "search"
@@ -26,8 +35,22 @@ export type HubCatalogItem = {
   updatedAt: string;
   authorLabel: string;
   useCount: number | null;
+  rating?: number | null;
+  badge?: HubAssetBadge;
+  collectionIds?: string[];
+  trustTier?: "community" | "tested" | "verified" | "trusted_publisher";
   /** Hub UI preview — not registry SSOT */
   isDemo?: boolean;
+};
+
+export type HubCategoryCounts = {
+  total: number;
+  instruction: number;
+  capability: number;
+  tool: number;
+  domain: number;
+  runtime: number;
+  harness: number;
 };
 
 function iconForCapability(key: string): HubCatalogIconKey {
@@ -67,6 +90,7 @@ export function buildHubCatalog(
     updatedAt: cap.updated_at,
     authorLabel: "내 Workspace",
     useCount: null,
+    trustTier: "community",
   }));
 
   const actionItems: HubCatalogItem[] = actions.map((action) => ({
@@ -81,6 +105,7 @@ export function buildHubCatalog(
     updatedAt: action.updated_at,
     authorLabel: action.capability?.title ?? "Action",
     useCount: null,
+    trustTier: "community",
   }));
 
   const merged = [...capItems, ...actionItems];
@@ -105,16 +130,13 @@ export function filterCatalog(
   if (tab === "all") {
     return items;
   }
-  if (tab === "domain" || tab === "runtime") {
-    return [];
+  if (tab === "tool") {
+    return items.filter((i) => i.kind === "tool" || i.kind === "action");
   }
-  if (tab === "instruction") {
-    return items.filter((i) => i.kind === "instruction");
+  if (tab === "domain" || tab === "runtime" || tab === "harness") {
+    return items.filter((i) => i.kind === tab);
   }
-  if (tab === "capability") {
-    return items.filter((i) => i.kind === "capability");
-  }
-  return items.filter((i) => i.kind === "action");
+  return items.filter((i) => i.kind === tab);
 }
 
 export function searchCatalog(items: HubCatalogItem[], query: string): HubCatalogItem[] {
@@ -136,16 +158,37 @@ export function searchCatalog(items: HubCatalogItem[], query: string): HubCatalo
   });
 }
 
-export function countCatalogByKind(items: HubCatalogItem[]): {
-  total: number;
-  instruction: number;
-  capability: number;
-  domain: number;
-} {
+export function countHubCategoryCounts(items: HubCatalogItem[]): HubCategoryCounts {
+  const tool = items.filter((i) => i.kind === "tool" || i.kind === "action").length;
   return {
     total: items.length,
     instruction: items.filter((i) => i.kind === "instruction").length,
     capability: items.filter((i) => i.kind === "capability").length,
+    tool,
     domain: items.filter((i) => i.kind === "domain").length,
+    runtime: items.filter((i) => i.kind === "runtime").length,
+    harness: items.filter((i) => i.kind === "harness").length,
   };
+}
+
+/** @deprecated use countHubCategoryCounts */
+export function countCatalogByKind(items: HubCatalogItem[]) {
+  const counts = countHubCategoryCounts(items);
+  return {
+    total: counts.total,
+    instruction: counts.instruction,
+    capability: counts.capability,
+    domain: counts.domain,
+  };
+}
+
+export function filterCatalogByCollection(
+  items: HubCatalogItem[],
+  collectionId: string | null,
+  matchCollection: (item: HubCatalogItem, collectionId: string) => boolean,
+): HubCatalogItem[] {
+  if (!collectionId) {
+    return items;
+  }
+  return items.filter((item) => matchCollection(item, collectionId));
 }

@@ -2,66 +2,71 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { HubLogoMark } from "@/components/hub/hub-logo";
 import { hubCopy } from "@/lib/hub/copy-ko";
 
 type NavItem = {
   href: string;
   label: string;
   disabled?: boolean;
-  hubHome?: boolean;
+  match?: (pathname: string) => boolean;
 };
 
 const NAV: NavItem[] = [
-  { href: "/", label: "Home", hubHome: false },
-  { href: "/creator", label: hubCopy.nav.creator, disabled: true },
-  { href: "/", label: "Hub", hubHome: true },
-  { href: "/runs", label: "Agent" },
+  { href: "/", label: "Home", match: (p) => p === "/" },
+  { href: "/join", label: "참여하기", match: (p) => p.startsWith("/join") },
+  { href: "/workspace", label: "Agent Workspace", match: (p) => p.startsWith("/workspace") },
+  {
+    href: "/capabilities",
+    label: "Hub",
+    match: (p) =>
+      p.startsWith("/capabilities") ||
+      p.startsWith("/actions") ||
+      p.startsWith("/developer"),
+  },
+  {
+    href: "/creator/domain",
+    label: "Creator",
+    match: (p) => p.startsWith("/creator"),
+  },
   { href: "/analytics", label: "Analytics", disabled: true },
   { href: "/settings", label: hubCopy.nav.settings, disabled: true },
 ];
 
-function isActive(pathname: string, item: NavItem): boolean {
-  if (item.disabled) {
-    return false;
-  }
-  if (item.hubHome) {
-    return pathname === "/";
-  }
-  if (item.href === "/") {
-    return false;
-  }
-  return pathname === item.href || pathname.startsWith(`${item.href}/`);
-}
-
 export function HubSidebar({ displayName }: { displayName: string }) {
   const pathname = usePathname();
+  const initials =
+    displayName
+      .split(/\s+/)
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "G";
 
   return (
-    <aside className="flex w-[220px] shrink-0 flex-col border-r border-zinc-800/90 bg-[#0c0c0e] px-3 py-4">
-      <Link href="/" className="mb-6 px-2 text-[15px] font-semibold tracking-tight text-zinc-100">
-        Rimvio
+    <aside className="flex w-[240px] shrink-0 flex-col border-r border-white/[0.06] bg-[#08080c] px-4 py-5">
+      <Link href="/" className="mb-8 flex items-center gap-2.5 px-1">
+        <HubLogoMark />
+        <span className="text-[17px] font-bold tracking-tight text-zinc-50">Rimvio</span>
       </Link>
-      <nav className="flex flex-1 flex-col gap-0.5">
+      <nav className="flex flex-1 flex-col gap-1">
         {NAV.map((item) => {
-          const active = isActive(pathname, item);
+          const active = item.match ? item.match(pathname) : pathname === item.href;
           if (item.disabled) {
             return (
-              <span
-                key={`${item.label}-${item.href}`}
-                className="rounded-lg px-3 py-2 text-sm text-zinc-600"
-              >
+              <span key={item.label} className="rounded-xl px-3 py-2.5 text-sm text-zinc-600">
                 {item.label}
               </span>
             );
           }
           return (
             <Link
-              key={`${item.label}-${item.href}`}
+              key={item.label}
               href={item.href}
-              className={`rounded-lg px-3 py-2 text-sm transition ${
+              className={`rounded-xl px-3 py-2.5 text-sm transition ${
                 active
-                  ? "bg-zinc-800/90 font-medium text-zinc-100"
-                  : "text-zinc-500 hover:bg-zinc-900 hover:text-zinc-300"
+                  ? "bg-violet-600/20 font-medium text-violet-100"
+                  : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200"
               }`}
             >
               {item.label}
@@ -69,29 +74,28 @@ export function HubSidebar({ displayName }: { displayName: string }) {
           );
         })}
       </nav>
-      <div className="mt-4 rounded-xl border border-zinc-800 bg-zinc-950/80 p-3">
-        <p className="text-xs font-medium text-zinc-300">{hubCopy.sidebar.upgradeTitle}</p>
-        <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">{hubCopy.sidebar.upgradeBody}</p>
-        <button
-          type="button"
-          disabled
-          className="mt-3 w-full rounded-lg border border-zinc-700 bg-zinc-900 py-1.5 text-xs font-medium text-zinc-500"
+      <div className="hub-glass mt-6 rounded-2xl p-4">
+        <p className="text-sm font-semibold leading-snug text-zinc-100">{hubCopy.sidebar.upgradeTitle}</p>
+        <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">{hubCopy.sidebar.upgradeBody}</p>
+        <Link
+          href="/developer/publish"
+          className="mt-4 flex w-full items-center justify-center rounded-xl bg-violet-600 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-500"
         >
           {hubCopy.sidebar.upgradeCta}
-        </button>
-      </div>
-      <div className="mt-3 flex items-center gap-2 border-t border-zinc-800/80 px-2 pt-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-xs text-zinc-400">
-          {displayName.slice(0, 1).toUpperCase()}
-        </span>
-        <span className="truncate text-xs text-zinc-500">{displayName}</span>
-      </div>
-      <div className="mt-3 space-y-1 px-2 text-xs">
-        <Link href="/capabilities" className="block text-zinc-600 hover:text-zinc-400">
-          {hubCopy.nav.capabilities}
         </Link>
-        <Link href="/actions" className="block text-zinc-600 hover:text-zinc-400">
-          {hubCopy.nav.actions}
+      </div>
+      <div className="mt-4 flex items-center gap-3 border-t border-white/[0.06] px-1 pt-4">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-800 text-xs font-medium text-zinc-300">
+          {initials}
+        </span>
+        <span className="truncate text-sm text-zinc-400">{displayName}</span>
+      </div>
+      <div className="mt-3 space-y-1 px-1 text-xs">
+        <Link href="/runs" className="block text-zinc-600 hover:text-zinc-400">
+          {hubCopy.nav.runs}
+        </Link>
+        <Link href="/instructions" className="block text-zinc-600 hover:text-zinc-400">
+          {hubCopy.nav.instructions}
         </Link>
       </div>
     </aside>

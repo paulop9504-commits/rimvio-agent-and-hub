@@ -13,11 +13,7 @@
   },
   "files": [
     "dist",
-    "capability.ts",
-    "execution.ts",
-    "verification.ts",
-    "agent.ts",
-    "index.ts"
+    "*.ts"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",

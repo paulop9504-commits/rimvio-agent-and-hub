@@ -19,32 +19,30 @@ export function HubShellClient({
 }) {
   return (
     <HubSearchProvider>
-      <div className="flex min-h-screen bg-[#111113] text-zinc-100">
+      <div className="flex min-h-screen bg-[#0b0b0f] text-zinc-100">
         <HubSidebar displayName={displayName} />
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex items-center gap-4 border-b border-zinc-800/90 bg-[#111113] py-3 pl-2 pr-6">
-            <div className="min-w-0 flex-1">
-              <HubTopBar />
-            </div>
-            <div className="flex shrink-0 items-center gap-3 text-sm">
+          <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#0b0b0f]/90 px-6 py-4 backdrop-blur-md">
+            <div className="flex items-center gap-4">
+              <div className="min-w-0 flex-1">
+                <HubTopBar displayName={displayName} isLoggedIn={isLoggedIn} />
+              </div>
               {!configured ? (
-                <span className="text-xs text-amber-500/90">{hubCopy.status.supabaseMissing}</span>
+                <span className="hidden shrink-0 text-xs text-amber-500/90 lg:inline">
+                  {hubCopy.status.supabaseMissing}
+                </span>
               ) : null}
-              {isLoggedIn ? (
-                <span className="max-w-[8rem] truncate text-xs text-zinc-500">{displayName}</span>
-              ) : (
+              {!isLoggedIn ? (
                 <Link
                   href="/login"
-                  className="text-xs font-medium text-zinc-300 underline-offset-2 hover:underline"
+                  className="hidden shrink-0 text-xs font-medium text-violet-300 hover:text-violet-200 lg:inline"
                 >
                   로그인
                 </Link>
-              )}
+              ) : null}
             </div>
           </header>
-          <main className="flex-1 overflow-auto px-6 py-8">
-            <div className="mx-auto max-w-6xl">{children}</div>
-          </main>
+          <main className="flex-1 overflow-auto px-6 py-6">{children}</main>
         </div>
       </div>
     </HubSearchProvider>
