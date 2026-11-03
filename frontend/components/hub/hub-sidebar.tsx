@@ -29,6 +29,7 @@ const NAV: NavItem[] = [
     label: "Creator",
     match: (p) => p.startsWith("/creator"),
   },
+  { href: "/design", label: "Design", match: (p) => p.startsWith("/design") },
   { href: "/analytics", label: "Analytics", disabled: true },
   { href: "/settings", label: hubCopy.nav.settings, disabled: true },
 ];
