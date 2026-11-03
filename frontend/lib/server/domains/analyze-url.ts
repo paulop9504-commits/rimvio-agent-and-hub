@@ -55,6 +55,10 @@ export async function analyzePublicUrl(urlRaw: string): Promise<AnalyzeDomainRes
         actionLabels,
       },
     ],
+    elements: [],
+    siteActions: [],
+    procedureBundles: [],
+    knowledgeAtoms: [],
   };
 
   return { domain };

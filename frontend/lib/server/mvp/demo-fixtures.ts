@@ -31,6 +31,31 @@ export function demoAnalyzeDomain(url: string): AnalyzeDomainResponse {
           ],
         },
       ],
+      elements: [
+        {
+          id: "search-input",
+          pageUrl: url,
+          nativeLabel: "검색",
+          label: "상품 검색",
+          semantic: "product_search",
+          selectorHint: "input[name=q]",
+          interactions: ["type", "read"],
+          status: "ai_suggested",
+        },
+        {
+          id: "search-submit",
+          pageUrl: url,
+          nativeLabel: "검색",
+          label: "검색 실행",
+          semantic: "search_execute",
+          selectorHint: "button.search",
+          interactions: ["click"],
+          status: "ai_suggested",
+        },
+      ],
+      siteActions: [],
+      procedureBundles: [],
+      knowledgeAtoms: [],
     },
   };
 }

@@ -1,6 +1,5 @@
-import { DomainWorkspaceClient } from "@/components/creator/domain-workspace-client";
-import { isMvpStubEnabled } from "@/lib/server/mvp/demo-fixtures";
+import { DomainBuilderWorkspaceClient } from "@/components/creator/domain-builder-workspace-client";
 
 export default function CreatorDomainPage() {
-  return <DomainWorkspaceClient stubMode={isMvpStubEnabled()} />;
+  return <DomainBuilderWorkspaceClient />;
 }

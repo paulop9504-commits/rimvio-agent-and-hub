@@ -15,10 +15,10 @@ type MapNode = {
 const NODES: MapNode[] = [
   {
     id: "domain",
-    label: "Website Knowledge",
+    label: "Domain Builder",
     href: "/creator/domain",
     branch: "creator",
-    description: "URL 분석 → Domain Knowledge",
+    description: "Live Browser · Element 의미 가르치기",
   },
   {
     id: "instruction",

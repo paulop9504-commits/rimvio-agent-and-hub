@@ -17,7 +17,13 @@ NEXT_PUBLIC_MVP_STUB=1
 
 | Route | Shared contract | Owner |
 |-------|-----------------|--------|
-| `POST /api/domains/analyze` | `AnalyzeDomainRequest` → `AnalyzeDomainResponse` | Backend + AI (DOM/labels) |
+| `POST /api/browser/sessions` | `CreateLiveBrowserSessionRequest` → session | **Browser Runtime** (Playwright) |
+| `GET /api/browser/sessions/:id` | `LiveBrowserSession` + JPEG frame poll | Browser Runtime |
+| `POST /api/browser/sessions/:id/actions` | `BrowserAutomationAction` | Browser Automation |
+| `GET /api/browser/sessions/:id/recording` | `LiveBrowserRecording` | Capability recording |
+| `GET /api/browser/health` | runtime connected | Frontend → `BROWSER_RUNTIME_URL` |
+| `POST /api/domains/assemble-capability` | Domain → `AssembledCapabilityDraft` | Rimvio Agent (preview) |
+| `POST /api/domains/analyze` | `AnalyzeDomainRequest` → `AnalyzeDomainResponse` | Optional DOM hints (legacy) |
 | `POST /api/instructions/compile` | `CompileInstructionRequest` → `CompileInstructionResponse` | AI (NL→steps) + Backend persist |
 | `GET /api/hub/discover?q=` | `DiscoverCapabilitiesResponse` | Backend (public index) |
 | `POST /api/release-packages` | `PublishReleasePackageRequest` → `ReleasePackage` | Backend (Supabase) |
@@ -31,7 +37,7 @@ Replace stub: edit each `app/api/**/route.ts` — call real service instead of `
 | Path | Component |
 |------|-----------|
 | `/join` | `EcosystemMap` |
-| `/creator/domain` | `DomainStudioClient` |
+| `/creator/domain` | `DomainBuilderWorkspaceClient` |
 | `/creator/instruction` | `InstructionStudioClient` |
 | `/developer/publish` | `PublishStudioClient` |
 | `/workspace` | `AgentWorkspaceClient` |
@@ -56,4 +62,22 @@ backend/src/
   agent/       # run + poll → executions + evidence
 ```
 
-Frontend stays on Vercel; long-running browser runtime may live in backend worker or legacy `local-agent` — return `AgentRunResult` shape only.
+Frontend stays on Vercel; **Live Browser** requires a long-lived **Browser Runtime**:
+
+```bash
+# monorepo root
+npm install
+npm run build -w @rimvio/shared
+cd browser-runtime && npx playwright install chromium && cd ..
+npm run dev -w @rimvio/browser-runtime   # http://127.0.0.1:8787
+```
+
+`frontend/.env.local`:
+
+```env
+BROWSER_RUNTIME_URL=http://127.0.0.1:8787
+```
+
+Product layers: **Live Browser** (UX) → **Browser Automation** (Playwright actions) → **Browser Runtime** (process) → **Computer Use** (AI vision + pointer, future).
+
+Legacy `apps/local-agent` (main Rimvio repo) can attach to the same runtime slot. Agent runs still return `AgentRunResult` only on `/workspace`.

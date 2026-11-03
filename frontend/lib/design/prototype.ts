@@ -13,7 +13,7 @@ export type PrototypeEntry = {
 export const hubPrototypeMap: PrototypeEntry[] = [
   { route: "/", labelKo: "Hub Home", status: "live", mvpCore: true },
   { route: "/join", labelKo: "참여 지도", status: "live", mvpCore: true },
-  { route: "/creator/domain", labelKo: "Website Knowledge", status: "stub", mvpCore: true, notesKo: "API → backend/AI" },
+  { route: "/creator/domain", labelKo: "Domain Builder", status: "stub", mvpCore: true, notesKo: "Live Browser · Element 가르치기" },
   { route: "/creator/instruction", labelKo: "Instruction Builder", status: "stub", mvpCore: true, notesKo: "compile API" },
   { route: "/developer/publish", labelKo: "Publish", status: "stub", mvpCore: true },
   { route: "/workspace", labelKo: "Agent Workspace", status: "stub", mvpCore: true, notesKo: "MVP_STUB=1 데모" },

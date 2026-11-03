@@ -175,6 +175,10 @@ export function DomainWorkspaceClient({ stubMode }: { stubMode: boolean }) {
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
         pages: [{ url: page, title: safeHost(page), actionLabels: [] }],
+        elements: [],
+        siteActions: [],
+        procedureBundles: [],
+        knowledgeAtoms: [],
       } satisfies DomainKnowledge);
     const nextDomain = patchDomainLabels(base, page, [...labels, nextLabel]);
     setDomain(nextDomain);

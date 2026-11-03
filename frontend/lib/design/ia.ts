@@ -72,11 +72,12 @@ export const hubInformationArchitecture: IaNode = {
       children: [
         {
           id: "domain",
-          label: "Website Knowledge",
-          labelKo: "Website Knowledge",
+          label: "Domain Builder",
+          labelKo: "Domain Builder",
           href: "/creator/domain",
           kind: "screen",
           audience: "creator",
+          note: "Domain · Element · Action — Agent가 Capability 조립",
         },
         {
           id: "instruction",

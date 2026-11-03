@@ -24,7 +24,7 @@ export const hubUxPrinciples: UxPrinciple[] = [
   },
   {
     id: "separate-assets",
-    titleKo: "Domain · Instruction · Capability 분리",
+    titleKo: "Creator = Domain Builder · Agent = Capability 조립",
     bodyKo: "Creator와 Developer 자산을 Release package로만 묶는다 — 데이터 합치지 않음.",
   },
   {
@@ -43,7 +43,7 @@ export type UxJourneyStage = {
 export const hubMvpJourney: UxJourneyStage[] = [
   { stageKo: "발견", userFeelingKo: "Hub에 뭐가 있는지 안다", screenRoute: "/" },
   { stageKo: "방향", userFeelingKo: "내 역할에 맞는 입구를 찾는다", screenRoute: "/join" },
-  { stageKo: "기여", userFeelingKo: "Domain/Instruction/Capability를 만든다", screenRoute: "/creator/domain" },
+  { stageKo: "기여", userFeelingKo: "웹사이트를 Rimvio에 가르친다", screenRoute: "/creator/domain" },
   { stageKo: "연결", userFeelingKo: "Release로 Hub에 올린다", screenRoute: "/developer/publish" },
   { stageKo: "실행", userFeelingKo: "Agent 결과를 검증한다", screenRoute: "/workspace" },
 ];

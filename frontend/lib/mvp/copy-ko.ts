@@ -6,15 +6,15 @@ export const mvpCopy = {
     lead: "Creator · Developer · Marketplace — 역할에 맞는 입구를 고르세요.",
     center: "RIMVIO HUB",
     pipeline:
-      "Knowledge + Instructions + Capabilities → Rimvio Agent → Runtime → Real World",
+      "Creator → Domain Knowledge → Rimvio Agent → Capability → Hub → Main Agent",
   },
   domain: {
-    title: "Website Knowledge",
-    lead: "URL을 입력하면 페이지·검색창·버튼·상품 요소를 분석해 Domain Knowledge로 저장합니다.",
+    title: "Domain Builder",
+    lead: "실제 웹사이트를 열고 화면 요소의 의미를 가르칩니다. Capability는 Rimvio Agent가 Domain Knowledge에서 조립합니다.",
     urlPlaceholder: "https://www.coupang.com",
-    analyze: "사이트 분석",
-    backendSlot: "POST /api/domains/analyze",
-    aiSlot: "페이지 구조·Action Label 추출 모델",
+    analyze: "사이트 열기",
+    backendSlot: "Browser Runtime · POST /api/browser/sessions",
+    aiSlot: "Vision · Semantic 제안 → Agent Capability 조립",
   },
   instruction: {
     title: "Instruction Builder",

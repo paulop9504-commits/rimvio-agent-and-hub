@@ -6,7 +6,8 @@
   "workspaces": [
     "frontend",
     "backend",
-    "shared"
+    "shared",
+    "browser-runtime"
   ],
   "engines": {
     "node": ">=20 <25",
@@ -15,6 +16,7 @@
   "packageManager": "npm@10.9.2",
   "scripts": {
     "dev": "npm run dev -w @rimvio/frontend",
+    "dev:browser-runtime": "npm run dev -w @rimvio/browser-runtime",
     "build": "npm run build -w @rimvio/shared && npm run build -w @rimvio/backend && npm run build -w @rimvio/frontend",
     "lint": "npm run lint -w @rimvio/shared && npm run lint -w @rimvio/backend && npm run lint -w @rimvio/frontend",
     "typecheck": "npm run typecheck -w @rimvio/shared && npm run typecheck -w @rimvio/backend && npm run typecheck -w @rimvio/frontend",
