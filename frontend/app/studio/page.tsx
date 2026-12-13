@@ -1,3 +1,4 @@
+import "./studio.css";
 "use client";
 import { useMemo, useState } from "react";
 
